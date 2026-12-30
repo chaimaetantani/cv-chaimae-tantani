@@ -1,0 +1,297 @@
+/* Mise en page générale */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background-color: #f2f2f2;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* Boutons en haut de la page */
+.boutons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#bouton-mode-sombre,
+#bouton-telecharger {
+    margin: 0;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    background-color: #17375e;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#bouton-telecharger {
+    background-color: #ffffff;
+    color: #17375e;
+    border: 2px solid #17375e;
+}
+
+.menu-telechargement {
+    position: relative;
+}
+
+.menu-options {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    min-width: 100%;
+    padding: 5px;
+    border: 1px solid #17375e;
+    border-radius: 5px;
+    background-color: #ffffff;
+}
+
+.menu-options button {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    color: #17375e;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.menu-options button:hover {
+    background-color: #e9edf2;
+}
+
+/* Page du CV centrée */
+.cv {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* Colonne gauche */
+.colonne-gauche {
+    width: 33%;
+    padding: 35px 28px;
+    background-color: #e9edf2;
+}
+
+/* Photo centrée */
+.colonne-gauche > img {
+    display: block;
+    width: 195px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+}
+
+/* Colonne droite */
+.colonne-droite {
+    width: 67%;
+    padding: 45px 50px;
+}
+
+/* Titres */
+h1,
+h2,
+h3 {
+    color: #17375e;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 34px;
+}
+
+h2 {
+    margin: 0 0 15px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #17375e;
+    font-size: 20px;
+}
+
+h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+}
+
+/* Espacement des sections */
+.colonne-gauche section,
+.colonne-droite section {
+    margin-bottom: 30px;
+}
+
+.colonne-gauche p,
+.colonne-droite p {
+    margin-top: 0;
+}
+
+.colonne-droite header {
+    margin-bottom: 35px;
+}
+
+.colonne-droite header p {
+    margin: 0;
+    font-size: 18px;
+}
+
+.experiences article {
+    margin-bottom: 24px;
+}
+
+.experiences ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.experiences li {
+    margin-bottom: 5px;
+}
+
+/* Styles du mode sombre */
+body.mode-sombre {
+    background-color: #1e1e1e;
+    color: #e6e6e6;
+}
+
+body.mode-sombre .cv {
+    background-color: #2b2b2b;
+}
+
+body.mode-sombre .colonne-gauche {
+    background-color: #3a3a3a;
+}
+
+body.mode-sombre h1,
+body.mode-sombre h2,
+body.mode-sombre h3 {
+    color: #8fb8e8;
+}
+
+body.mode-sombre h2 {
+    border-bottom-color: #8fb8e8;
+}
+
+body.mode-sombre #bouton-mode-sombre {
+    background-color: #e6e6e6;
+    color: #1e1e1e;
+}
+
+/* Affichage mobile */
+@media (max-width: 700px) {
+    body {
+        padding: 0;
+    }
+
+    .cv {
+        display: block;
+    }
+
+    .colonne-gauche,
+    .colonne-droite {
+        width: 100%;
+        padding: 30px 24px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .colonne-droite header p {
+        font-size: 16px;
+    }
+}
+
+/* Mise en page pour l'impression */
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    body {
+        padding: 0;
+        background-color: #ffffff;
+        font-size: 8pt;
+        line-height: 1.2;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .boutons {
+        display: none;
+    }
+
+    .cv {
+        display: flex;
+        width: 210mm;
+        max-width: none;
+        height: 297mm;
+        margin: 0;
+        box-shadow: none;
+        overflow: hidden;
+    }
+
+    .colonne-gauche {
+        width: 33%;
+        padding: 8mm 5mm;
+        background-color: #e9edf2;
+    }
+
+    .colonne-droite {
+        width: 67%;
+        padding: 10mm 8mm;
+        background-color: #ffffff;
+    }
+
+    .colonne-gauche > img {
+        width: 120px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-size: 22pt;
+    }
+
+    h2 {
+        margin-bottom: 8px;
+        padding-bottom: 4px;
+        font-size: 13pt;
+    }
+
+    h3 {
+        font-size: 9pt;
+    }
+
+    .colonne-gauche section,
+    .colonne-droite section,
+    .experiences article {
+        margin-bottom: 12px;
+    }
+
+    .colonne-droite header {
+        margin-bottom: 18px;
+    }
+
+    .colonne-droite header p {
+        font-size: 10pt;
+    }
+
+    .experiences li {
+        margin-bottom: 2px;
+    }
+}
